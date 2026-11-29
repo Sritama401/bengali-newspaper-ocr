@@ -163,6 +163,35 @@ Validation results:
 
 Normalization improves Unicode consistency; it does not correct spelling or transcription errors.
 
+### E2 — Bengali Unicode Normalization Research
+
+A separate experiment was conducted to investigate how different Unicode normalization forms affect Bengali text in the two newspaper collections.
+
+**Dataset examined:** 8,065 records (2,083 manual-reference and 5,982 model-assisted).
+
+The experiment compared all four standard Unicode normalization forms:
+
+| Form | Manual-reference changed | Model-assisted changed |
+|---|---:|---:|
+| NFC | 52.28% | 22.53% |
+| NFD | 70.72% | 47.84% |
+| NFKC | 52.28% | 22.53% |
+| NFKD | 70.72% | 47.84% |
+
+**Key findings:**
+
+- NFD changed more records than NFC in both collections.
+- NFC and NFKC produced identical normalized strings across all 8,065 records.
+- NFD and NFKD also produced identical normalized strings across all 8,065 records.
+- Bengali characters such as য়, ড়, ঢ়, ো and ৌ showed identifiable Unicode decomposition patterns.
+- All four normalization forms passed the idempotence check.
+
+**Why this matters for OCR:** Unicode normalization can improve consistency when comparing OCR predictions against reference transcriptions. However, normalization does not correct OCR recognition errors or establish transcription accuracy.
+
+The original dataset was not overwritten. This was a separate Unicode representation analysis, not an OCR accuracy experiment.
+
+**Detailed documentation:** [E2 Unicode Normalization Analysis](E2_unicode_normalization/README.md) | [Full experimental report](E2_unicode_normalization/report.md)
+
 ## 5. Quality-Control Audits
 
 ### Human Transcription Audit
@@ -293,6 +322,9 @@ Potential next steps include:
 | Human transcription audit | `audit_inspection/human_transcription_audit_report.md` |
 | Prediction-annotation audit | `audit_inspection/prediction_annotation_audit.md` |
 | NFC normalization report | `reports/quality_control/normalization_report.md` |
+| Bengali Unicode normalization research | `E2_unicode_normalization/README.md` |
+| Full Unicode normalization report | `E2_unicode_normalization/report.md` |
+| Character-level transformation results | `E2_unicode_normalization/verified_bengali_character_transformations.csv` |
 
 ---
 
@@ -303,3 +335,4 @@ This project has established a documented Bengali historical newspaper OCR data-
 The Cycle 1 output contains 8,065 image–text pairs across two source collections. However, independent transcription verification remains necessary before treating the complete dataset as reliable ground truth for OCR training.
 
 **The current achievement is a documented and structurally validated dataset-preparation cycle, not a completed OCR model.**
+Normalization improves Unicode consistency; it does not correct spelling or transcription errors.
